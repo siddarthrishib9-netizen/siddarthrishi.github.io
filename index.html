@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siddarth Rishi Battula | Portfolio</title>
+    <style>
+        :root {
+            --bg-main: #0d1117;
+            --bg-card: #161b22;
+            --border-color: #30363d;
+            --text-primary: #c9d1d9;
+            --text-secondary: #8b949e;
+            --accent: #58a6ff;
+            --accent-hover: #1f6feb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .title-sub {
+            font-size: 1.25rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tag {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.2s, border-color 0.2s;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: #ffffff;
+            border: 1px solid var(--accent);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            border-color: var(--accent-hover);
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text-secondary);
+        }
+
+        section {
+            margin-bottom: 3rem;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 1.25rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .about-text {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .stat-num {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        @media(min-width: 600px) {
+            .links-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .portfolio-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, border-color 0.2s;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--text-secondary);
+        }
+
+        .card-meta {
+            font-size: 0.8rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.25rem;
+            font-weight: 600;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .card-link {
+            font-size: 0.85rem;
+            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            font-weight: 500;
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media(min-width: 768px) {
+            .contact-layout {
+                grid-template-columns: 2fr 3fr;
+            }
+        }
+
+        .contact-info p {
+            margin-bottom: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .contact-info a {
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .contact-info a:hover {
+            color: var(--accent);
+        }
+
+        form {
+            display: grid;
+            gap: 1rem;
+        }
+
+        input, textarea {
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.75rem;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            width: 100%;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding-top: 1.5rem;
+            margin-top: 4rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Siddarth Rishi Battula</h1>
+        <div class="title-sub">Content Strategist | Editorial Lead | SEO & Digital Content</div>
+        
+        <div class="tags">
+            <span class="tag">8+ Years Experience</span>
+            <span class="tag">Long-form Journalism</span>
+            <span class="tag">SEO Structuring</span>
+            <span class="tag">Content Strategy</span>
+            <span class="tag">Editorial Workflows</span>
+        </div>
+
+        <div class="action-btns">
+            <a href="https://linkedin.com" target="_blank" class="btn btn-primary">Connect on LinkedIn</a>
+            <a href="mailto:siddarthrishib9@gmail.com" class="btn btn-secondary">Email Me</a>
+            <a href="#" class="btn btn-secondary" onclick="alert('Placeholder: Replace the href with your uploaded CV link file path.'); return false;">Download CV</a>
+        </div>
+    </header>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <p class="about-text">
+            Content and editorial professional with over 8 years of dedicated experience across journalism, digital publishing, high-performance SEO strategy, and multi-platform content lifecycles. Having navigated fast-paced editorial ecosystems in both India and the UK, I specialise in building distinct content tracks that blend meticulous journalism with data-backed content architectures.
+        </p>
+        <p class="about-text">
+            My career spans impact-driven editorial contributions and content management frameworks across recognized media houses and platforms, including <strong>Deccan Herald, MailOnline, Sportskeeda, Zomato, and Westminster World</strong>.
+        </p>
+    </section>
+
+    <section id="seo-performance">
+        <h2>SEO & Performance Content</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-num">185+</div>
+                <div class="stat-label">Published Stories</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num">1.5M+</div>
+                <div class="stat-label">Total Digital Reads</div>
+            </div>
+        </div>
+        <div class="links-grid">
+            <a href="https://sportskeeda.com" target="_blank" class="portfolio-card">
+                <div>
+                    <div class="card-meta">Sportskeeda Profile</div>
+                    <div class="card-title">Author Portfolio & Analytics Insights</div>
+                    <div class="card-desc">Managing live sports analysis tracking real-time match fixtures, global cricket tracking, team breakdowns, and sports trends mapping high-volume keywords.</div>
+                </div>
+                <div class="card-link">View Author Dashboard &rarr;</div>
+            </a>
+        </div>
+    </section>
+
+    <section id="journalism">
+        <h2>Editorial & Journalism Portfolios</h2>
+        <div class="links-grid">
+          
