@@ -1,426 +1,104 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Siddarth Rishi Battula | Portfolio</title>
-    <style>
-        :root {
-            --bg-main: #0d1117;
-            --bg-card: #161b22;
-            --border-color: #30363d;
-            --text-primary: #c9d1d9;
-            --text-secondary: #8b949e;
-            --accent: #58a6ff;
-            --accent-hover: #1f6feb;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            background-color: var(--bg-main);
-            color: var(--text-primary);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            padding: 2rem 1rem;
-        }
-
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        header {
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 2rem;
-            margin-bottom: 2.5rem;
-        }
-
-        h1 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: #fff;
-            margin-bottom: 0.5rem;
-        }
-
-        .title-sub {
-            font-size: 1.25rem;
-            color: var(--accent);
-            margin-bottom: 1rem;
-            font-weight: 500;
-        }
-
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .tag {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            color: var(--text-secondary);
-            padding: 0.25rem 0.75rem;
-            border-radius: 2rem;
-            font-size: 0.85rem;
-        }
-
-        .action-btns {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            padding: 0.5rem 1rem;
-            border-radius: 6px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            text-decoration: none;
-            transition: background-color 0.2s, border-color 0.2s;
-            cursor: pointer;
-        }
-
-        .btn-primary {
-            background-color: var(--accent);
-            color: #ffffff;
-            border: 1px solid var(--accent);
-        }
-
-        .btn-primary:hover {
-            background-color: var(--accent-hover);
-            border-color: var(--accent-hover);
-        }
-
-        .btn-secondary {
-            background-color: var(--bg-card);
-            color: var(--text-primary);
-            border: 1px solid var(--border-color);
-        }
-
-        .btn-secondary:hover {
-            border-color: var(--text-secondary);
-        }
-
-        section {
-            margin-bottom: 3rem;
-        }
-
-        h2 {
-            font-size: 1.5rem;
-            color: #fff;
-            margin-bottom: 1.25rem;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 0.5rem;
-        }
-
-        .about-text {
-            color: var(--text-secondary);
-            font-size: 1.05rem;
-            margin-bottom: 1rem;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .stat-card {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            padding: 1rem;
-            text-align: center;
-        }
-
-        .stat-num {
-            font-size: 1.75rem;
-            font-weight: 700;
-            color: var(--accent);
-        }
-
-        .stat-label {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-        }
-
-        .links-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1rem;
-        }
-
-        @media(min-width: 600px) {
-            .links-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        .portfolio-card {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            padding: 1.25rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.2s, border-color 0.2s;
-            text-decoration: none;
-            color: inherit;
-        }
-
-        .portfolio-card:hover {
-            transform: translateY(-2px);
-            border-color: var(--text-secondary);
-        }
-
-        .card-meta {
-            font-size: 0.8rem;
-            color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-bottom: 0.25rem;
-            font-weight: 600;
-        }
-
-        .card-title {
-            font-size: 1.1rem;
-            color: #fff;
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-        }
-
-        .card-desc {
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-            margin-bottom: 1rem;
-            flex-grow: 1;
-        }
-
-        .card-link {
-            font-size: 0.85rem;
-            color: var(--accent);
-            display: inline-flex;
-            align-items: center;
-            font-weight: 500;
-        }
-
-        .contact-layout {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 2rem;
-        }
-
-        @media(min-width: 768px) {
-            .contact-layout {
-                grid-template-columns: 2fr 3fr;
-            }
-        }
-
-        .contact-info p {
-            margin-bottom: 0.75rem;
-            color: var(--text-secondary);
-        }
-
-        .contact-info a {
-            color: var(--text-primary);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-
-        .contact-info a:hover {
-            color: var(--accent);
-        }
-
-        form {
-            display: grid;
-            gap: 1rem;
-        }
-
-        input, textarea {
-            background-color: var(--bg-main);
-            border: 1px solid var(--border-color);
-            color: var(--text-primary);
-            padding: 0.75rem;
-            border-radius: 6px;
-            font-family: inherit;
-            font-size: 0.9rem;
-            width: 100%;
-        }
-
-        input:focus, textarea:focus {
-            outline: none;
-            border-color: var(--accent);
-        }
-
-        footer {
-            border-top: 1px solid var(--border-color);
-            padding-top: 1.5rem;
-            margin-top: 4rem;
-            text-align: center;
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-        }
-    </style>
-</head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Siddarth Rishi Battula | Content & Editorial</title>
+<meta name="description" content="Siddarth Rishi Battula — content strategy, editorial leadership, journalism and digital publishing.">
+<style>
+:root{--ink:#172a3a;--muted:#536575;--paper:#f4f6f7;--white:#fff;--blue:#245a81;--line:#d9e0e5}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,Arial,sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:auto;padding:0 24px}
+header{background:#102536;color:#fff;padding:58px 0 52px}
+header .eyebrow{color:#b8d4e6;text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:700}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:14px 0}
+header p{max-width:760px;color:#d9e5ec;font-size:18px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-block;border:1px solid #9db9cc;border-radius:6px;padding:10px 16px;color:#fff;font-weight:600}
+.btn.primary{background:#fff;color:#102536;border-color:#fff}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+h2{font-size:24px;margin:0 0 16px}h3{font-size:17px;line-height:1.35;margin:0 0 6px}
+.lead{font-size:18px;color:var(--muted);max-width:880px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.metric,.card{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:19px}
+.metric strong{display:block;font-size:28px;color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.meta{font-size:13px;color:var(--muted);margin-bottom:7px}
+.card p{margin:7px 0;color:var(--muted)}
+.worklink{display:inline-block;margin:8px 12px 0 0;font-weight:700}
+.tag{display:inline-block;background:#eaf1f5;color:#234c68;border-radius:99px;padding:3px 9px;font-size:12px;margin:4px 4px 0 0}
+.links{margin:8px 0 0;padding-left:18px}.links li{margin:5px 0}
+.note{font-size:13px;color:var(--muted)}
+footer{padding:30px 0;color:var(--muted);font-size:14px}
+@media(max-width:700px){.grid,.metrics{grid-template-columns:1fr}header{padding:42px 0}}
+</style></head>
 <body>
+<header><div class="wrap">
+<div class="eyebrow">Content strategy · Editorial · Journalism · Publishing</div>
+<h1>Siddarth Rishi Battula</h1>
+<p>I build clear, useful content systems and stories for digital audiences. My experience spans journalism, digital publishing, brand editorial, content operations, and creative team leadership.</p>
+<div class="actions"><a class="btn primary" href="mailto:siddarthrishib9@gmail.com">Contact me</a><a class="btn" href="Siddarth_Battula_CV_Content_Editorial.pdf">Download CV</a></div>
+</div></header>
+<main class="wrap">
+<section><h2>At a glance</h2>
+<p class="lead">I combine editorial judgement with practical content operations: research, structure, voice, quality, workflows, and collaboration.</p>
+<div class="metrics">
+<div class="metric"><strong>18M+</strong>cumulative organic reads across 185+ Sportskeeda articles</div>
+<div class="metric"><strong>4M+</strong>users reached by Zomato editorial features</div>
+<div class="metric"><strong>12</strong>writers supervised at Geek IT Solutions</div>
+</div></section>
 
-<div class="container">
-    <header>
-        <h1>Siddarth Rishi Battula</h1>
-        <div class="title-sub">Content Strategist | Editorial Lead | SEO & Digital Content</div>
-        
-        <div class="tags">
-            <span class="tag">8+ Years Experience</span>
-            <span class="tag">Long-form Journalism</span>
-            <span class="tag">SEO Structuring</span>
-            <span class="tag">Content Strategy</span>
-            <span class="tag">Editorial Workflows</span>
-        </div>
+<section><h2>Selected journalism & editorial work</h2>
+<p class="lead">Published reporting and features across sport, culture, international affairs, and city life.</p>
+<div class="grid">
+<article class="card"><div class="meta">Westminster World · International affairs</div><h3>The Fall of the Soviet Union and the Russia-Ukraine Crisis</h3><p>Long-form journalism examining the historical context behind the Russia-Ukraine crisis.</p><span class="tag">International affairs</span><span class="tag">Research</span><br><a class="worklink" href="https://www.google.com/amp/s/westminsterworld.com/fall-of-the-soviet-union-and-the-russia-ukraine-crisis/amp/" target="_blank" rel="noopener">Read article ↗</a></article>
+<article class="card"><div class="meta">Sportskeeda · Sports journalism</div><h3>Author profile and published work</h3><p>185+ articles across cricket, football, tennis, Formula 1, and athletics, generating 18M+ cumulative organic reads.</p><span class="tag">Sports</span><span class="tag">SEO-led writing</span><br><a class="worklink" href="https://www.sportskeeda.com/author/siddarth-b" target="_blank" rel="noopener">View author profile ↗</a></article>
+<article class="card"><div class="meta">Deccan Herald · Bengaluru reporting</div><h3>It’s raining cars at service stations</h3><p>A city report on the unusual rush at Bengaluru service stations.</p><span class="tag">City reporting</span><span class="tag">News feature</span><br><a class="worklink" href="https://www.deccanherald.com/india/karnataka/bengaluru/its-raining-cars-service-stations-2020365" target="_blank" rel="noopener">Read article ↗</a></article>
+<article class="card"><div class="meta">Deccan Herald · Arts & culture</div><h3>Graphic novel depicting life in the city</h3><p>A feature on a graphic novel and its portrayal of urban life.</p><span class="tag">Arts & culture</span><br><a class="worklink" href="https://www.deccanherald.com/content/623656/graphic-novel-depicting-life-city.html" target="_blank" rel="noopener">Read article ↗</a></article>
+<article class="card"><div class="meta">Deccan Herald · Music</div><h3>Pianist tweaks concert format</h3><p>A culture story on a pianist experimenting with the concert format.</p><span class="tag">Interview</span><span class="tag">Culture</span><br><a class="worklink" href="https://www.deccanherald.com/content/614742/pianist-tweaked-concert-format-playing.html" target="_blank" rel="noopener">Read article ↗</a></article>
+<article class="card"><div class="meta">Deccan Herald · People & places</div><h3>60-year-old Fatima Bakery</h3><p>A feature exploring the history and character of a Bengaluru institution.</p><span class="tag">Human interest</span><br><a class="worklink" href="https://www.deccanherald.com/content/629991/60-yr-old-fatima-bakery.html" target="_blank" rel="noopener">Read article ↗</a></article>
+<article class="card"><div class="meta">The Hindu · Bengaluru</div><h3>Over 40 exhibits not functioning at Visvesvaraya Museum</h3><p>Reporting on the condition of exhibits at a major public science museum.</p><span class="tag">Civic reporting</span><span class="tag">Accountability</span><br><a class="worklink" href="https://www.thehindu.com/news/cities/bangalore/over-40-exhibits-not-functioning-at-visvesvaraya-museum/article6605581.ece" target="_blank" rel="noopener">Read article ↗</a></article>
+<article class="card"><div class="meta">Youth Ki Awaaz · Sport</div><h3>Cricket commentary and perspective</h3><p>Selected youth-focused sports writing.</p><span class="tag">Opinion / feature</span><br><a class="worklink" href="https://www.youthkiawaaz.com/2013/05/no-more-a-gentlemans-game-cricket-is-shamed-yet-again/" target="_blank" rel="noopener">Open published work ↗</a><p class="note"></p></article>
+</div></section>
 
-        <div class="action-btns">
-            <a href="https://linkedin.com" target="https://www.linkedin.com/in/siddarth-rishi-battula-505785b3/" class="btn btn-primary">Connect on LinkedIn</a>
-            <a href="mailto:siddarthrishib9@gmail.com" class="btn btn-secondary">Email Me</a>
-            <a href="https://docs.google.com/document/d/1i_qXDoF_ylF-cyt2-alhNpxTAhjF17uTwmi1x-cJMUk/edit?usp=sharing" class="btn btn-secondary" onclick="alert('Placeholder: Replace the href with your uploaded CV link file path.'); return false;">Download CV</a>
-        </div>
-    </header>
+<section><h2>Zomato · Sneak Peeks</h2>
+<p class="lead">As a member of Zomato’s founding in-house editorial team, I helped build the Sneak Peeks vertical, shaping editorial voice, formats, and publishing workflows. These examples show the venue-led editorial format.</p>
+<div class="grid">
+<article class="card"><div class="meta">Zomato · Bengaluru</div><h3>Loft, Koramangala</h3><p>Venue feature from the Sneak Peek series.</p><a class="worklink" href="https://www.zomato.com/bangalore/loft-koramangala-6th-block-bangalore/sneak-peek" target="_blank" rel="noopener">View Sneak Peek ↗</a></article>
+<article class="card"><div class="meta">Zomato · Bengaluru</div><h3>Antigravity, Marathahalli</h3><p>Venue feature from the Sneak Peek series.</p><a class="worklink" href="https://www.zomato.com/bangalore/antigravity-marathahalli-bangalore/sneak-peek" target="_blank" rel="noopener">View Sneak Peek ↗</a></article>
+<article class="card"><div class="meta">Zomato · Bengaluru</div><h3>House of Commons, Koramangala</h3><p>Venue feature from the Sneak Peek series.</p><a class="worklink" href="https://www.zomato.com/bangalore/house-of-commons-koramangala-5th-block-bangalore/sneak-peek" target="_blank" rel="noopener">View Sneak Peek ↗</a></article>
+<article class="card"><div class="meta">Zomato · Bengaluru</div><h3>Brahma Brews, JP Nagar</h3><p>Venue feature from the Sneak Peek series.</p><a class="worklink" href="https://www.zomato.com/bangalore/brahma-brews-jp-nagar-bangalore/sneak-peek" target="_blank" rel="noopener">View Sneak Peek ↗</a></article>
+<article class="card"><div class="meta">Zomato · Bengaluru</div><h3>Brew and Barbeque, Marathahalli</h3><p>Venue feature from the Sneak Peek series.</p><a class="worklink" href="https://www.zomato.com/bangalore/brew-and-barbeque-a-microbrewery-pub-marathahalli-bangalore/sneak-peek" target="_blank" rel="noopener">View Sneak Peek ↗</a></article>
+<article class="card"><div class="meta">Zomato · Bengaluru</div><h3>Chai Days, Indiranagar</h3><p>Venue feature from the Sneak Peek series.</p><a class="worklink" href="https://www.zomato.com/bangalore/chai-days-indiranagar-bangalore/sneak-peek" target="_blank" rel="noopener">View Sneak Peek ↗</a></article>
+</div></section>
 
-    <section id="about">
-        <h2>About Me</h2>
-        <p class="about-text">
-         9+ years across UK and Indian newsrooms, digital publishing, and brand/editorial systems.
+<section><h2>Social content · Westminster World London</h2>
+<p class="lead">A selection of Instagram posts from the Westminster World London account. These demonstrate social content and publishing work alongside my editorial experience.</p>
+<ul class="links">
+<li><a href="https://www.instagram.com/p/CbBA0mcMnGa/?igsh=MWt1bmV1aWJrNWJ4MA==" target="_blank" rel="noopener">Instagram post 1 ↗</a></li>
+<li><a href="https://www.instagram.com/p/CbDjX9LMQH3/?igsh=Yno4YmRybGcxbHNx" target="_blank" rel="noopener">Instagram post 2 ↗</a></li>
+<li><a href="https://www.instagram.com/p/Ca-WkS5MJUH/?igsh=MTN5a2ltZzJoZWZxYQ==" target="_blank" rel="noopener">Instagram post 3 ↗</a></li>
+<li><a href="https://www.instagram.com/p/Ca7um_LM1Xx/?igsh=dGkxczdrMzRmMGRr" target="_blank" rel="noopener">Instagram post 4 ↗</a></li>
+<li><a href="https://www.instagram.com/p/Ca5sI6fsyW4/?img_index=3&igsh=MTIydHQ0ajJyNG45NQ==" target="_blank" rel="noopener">Instagram carousel, selected slide 3 ↗</a></li>
+</ul>
+<p class="note">The posts are linked directly. The site does not embed Instagram content, so recruiters can open each post on Instagram.</p>
+</section>
 
-        MA in Multimedia Journalism, University of Westminster, and experience across Deccan Herald, MailOnline, Sportskeeda, Zomato, and Westminster World.        </p>
-        <p class="about-text">
-        Editorial governance, risk awareness, and SEO/content architecture alongside journalistic rigor.        </p>
-    </section>
-        <section id="seo-performance">
-        <h2>SEO & Performance Content</h2>
-        <div class="stats-grid">
-            <div class="stat-card">
-                <div class="stat-num">185+</div>
-                <div class="stat-label">Published Stories</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-num">1.5M+</div>
-                <div class="stat-label">Total Digital Reads</div>
-            </div>
-        </div>
-        <div class="links-grid">
-            <a href="https://sportskeeda.com" target="_https://www.sportskeeda.com/author/siddarth-b" class="portfolio-card">
-                <div>
-                    <div class="card-meta">Sportskeeda Profile</div>
-                    <div class="card-title">Author Portfolio & Analytics Insights</div>
-                    <div class="card-desc">Managing live sports analysis tracking real-time match fixtures, global cricket tracking, team breakdowns, and sports trends mapping high-volume keywords.</div>
-                </div>
-                <div class="card-link">View Author Dashboard &rarr;</div>
-            </a>
-        </div>
-    </section>
-
-    <section id="journalism">
-        <h2>Editorial & Journalism Portfolios</h2>
-        <div class="links-grid">
-            <a href="https://google.com" target="https://www.google.com/amp/s/westminsterworld.com/fall-of-the-soviet-union-and-the-russia-ukraine-crisis/amp" class="portfolio-card">
-                <div>
-                    <div class="card-meta">Westminster World</div>
-                    <div class="card-title">Fall of the Soviet Union & The Russia-Ukraine Crisis</div>
-                    <div class="card-desc">Comprehensive geo-political overview tracing deep history, systemic policy shifts, and the long-term historical implications of the post-Soviet landscape.</div>
-                </div>
-                <div class="card-link">Read Longform Essay &rarr;</div>
-            </a>
-
-            <a href="https://deccanherald.com" target="https://www.deccanherald.com/india/karnataka/bengaluru/its-raining-cars-service-stations-2020365
-" class="portfolio-card">
-                <div>
-                    <div class="card-meta">Deccan Herald</div>
-                    <div class="card-title">It's Raining Cars at Service Stations</div>
-                    <div class="card-desc">A deep dive into local infrastructure strains, hyper-local consumer patterns, and urban service demands during peak seasonal bottlenecks.</div>
-                </div>
-                <div class="card-link">Read Investigation &rarr;</div>
-            </a>
-
-            <a href="https://thehindu.com" target="https://www.thehindu.com/news/cities/bangalore/over-40-exhibits-not-functioning-at-visvesvaraya-museum/article6605581.ece
-" class="portfolio-card">
-                <div>
-                    <div class="card-meta">The Hindu</div>
-                    <div class="card-title">Over 40 Exhibits Malfunctioning at Visvesvaraya Museum</div>
-                    <div class="card-desc">An investigative accountability piece examining lack of maintenance, public resource stewardship, and historical public learning sites in Bengaluru.</div>
-                </div>
-                <div class="card-link">Read News Report &rarr;</div>
-            </a>
-
-            <a href="https://deccanherald.com" target="https://www.deccanherald.com/content/629991/60-yr-old-fatima-bakery.html
-" class="portfolio-card">
-                <div>
-                    <div class="card-meta">Deccan Herald</div>
-                    <div class="card-title">60-Year-Old Fatima Bakery Feature</div>
-                    <div class="card-desc">Human-interest documentation tracking rapid urban development displacing iconic neighborhood cultural heritage milestones.</div>
-                </div>
-                <div class="card-link">Read Feature Story &rarr;</div>
-            </a>
-        </div>
-    </section>
-
-    <section id="brand-platforms">
-        <h2>Brand Positioning & Multi-Platform Assets</h2>
-        <div class="links-grid">
-            <a href="https://zomato.com" target="https://www.zomato.com/bangalore/loft-koramangala-6th-block-bangalore/sneak-peek
-" class="portfolio-card">
-                <div>
-                    <div class="card-meta">Zomato Content Tracks</div>
-                    <div class="card-title">Sneak Peek & Restaurant Lifestyle Features</div>
-                    <div class="card-desc">Conversion-centric B2C native micro-copy and experiential layouts for lifestyle and gastronomy listings including Loft Koramangala and Brahma Brews.</div>
-                </div>
-                <div class="card-link">Explore Platform Execution &rarr;</div>
-            </a>
-
-            <a href="https://instagram.com" target="https://www.instagram.com/p/Ca5sI6fsyW4/?img_index=3&igsh=MTIydHQ0ajJyNG45NQ==
-" class="portfolio-card">
-                <div>
-                    <div class="card-meta">Westminster World Social</div>
-                    <div class="card-title">Multimedia News Packaging Track</div>
-                    <div class="card-desc">Curating audience engagement assets across Instagram tracks, visual cards, copy editing scripts, and dynamic micro-storyboards.</div>
-                </div>
-                <div class="card-link">View Visual Layouts &rarr;</div>
-            </a>
-        </div>
-    </section>
-
-    <section id="contact">
-        <h2>Get in Touch</h2>
-        <div class="contact-layout">
-            <div class="contact-info">
-                <p><strong>Open to opportunities:</strong></p>
-                <p style="margin-bottom: 1.5rem;">Content Manager, Content Strategist, Editorial Lead, and Digital Content lead tracks.</p>
-                
-                <p><strong>Email:</strong><br><a href="mailto:siddarthrishib9@gmail.com">siddarthrishib9@gmail.com</a></p>
-                <p><strong>LinkedIn:</strong><br><a href="https://linkedin.com" target="https://www.linkedin.com/in/siddarth-rishi-battula-505785b3/">LinkedIn Profile</a></p>
-            </div>
-            <div>
-                <form onsubmit="alert('Form submission received (Simulated Framework Placeholder).'); return false;">
-                    <input type="text" placeholder="Your Name" required>
-                    <input type="email" placeholder="Your Email Address" required>
-                    <textarea rows="4" placeholder="Your Message or Project Scope..." required></textarea>
-                    <button type="submit" class="btn btn-primary">Send Message</button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <p>&copy; 2026 Siddarth Rishi Battula. Built for professional recruitment outreach.</p>
-    </footer>
-</div>
-
-</body>
-</html>
+<section><h2>Experience</h2><div class="grid">
+<div class="card"><h3>Independent Editorial & Content Projects</h3><div class="meta">Mar 2025–Present</div><p>Brand positioning, voice frameworks, editorial guidelines, content structures, and long-form strategy documents.</p></div>
+<div class="card"><h3>MailOnline (Daily Mail)</h3><div class="meta">Sep 2022–Dec 2024</div><p>High-volume moderation, policy application, complaints handling, and risk escalation.</p></div>
+<div class="card"><h3>SpaceTV</h3><div class="meta">May–Aug 2022</div><p>YouTube explainers on space exploration, emerging technology, and microservices.</p></div>
+<div class="card"><h3>Zomato</h3><div class="meta">Apr–Oct 2018</div><p>Founding editorial team member; helped build Sneak Peeks and its editorial workflows.</p></div>
+<div class="card"><h3>Deccan Herald</h3><div class="meta">May 2017–May 2018</div><p>Daily reporting, interviews, research, and fact-checking.</p></div>
+<div class="card"><h3>Geek IT Solutions</h3><div class="meta">Oct 2016–Mar 2017</div><p>Supervised 12 writers and developed planning and editorial review workflows.</p></div>
+</div></section>
+<section><h2>Education & tools</h2><div class="card">
+<p><strong>MA Multimedia Journalism (Print and Online)</strong> · University of Westminster, 2021–2022</p>
+<p><strong>Bachelor’s in Media Studies, Journalism Specialisation</strong> · Symbiosis Institute of Media and Communication, 2012–2015</p>
+<p><strong>Tools:</strong> WordPress, CMS platforms, Ubersuggest, Semrush, Adobe Premiere Pro, Final Cut Pro, Adobe Creative Suite, Canva, Google Workspace, Microsoft Office, Slack, Trello, Notion.</p>
+<p><strong>Languages:</strong> English, Hindi, Telugu, Kannada.</p>
+</div></section>
+<section><h2>Contact</h2><p class="lead">For content, editorial, communications, and content operations opportunities.</p>
+<p><strong>Email:</strong> <a href="mailto:siddarthrishib9@gmail.com">siddarthrishib9@gmail.com</a><br><strong>Phone:</strong> +91 96638 79075<br><strong>Location:</strong> Hyderabad, India · Open to relocation and remote roles</p></section>
+</main><footer><div class="wrap">Siddarth Rishi Battula · Content, Editorial & Communications</div></footer>
+</body></html>
